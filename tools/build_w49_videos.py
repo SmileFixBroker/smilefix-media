@@ -5,7 +5,7 @@ import subprocess, sys, json, pathlib, importlib.util, numpy as np, soundfile as
 from scipy import signal
 WK = sys.argv[1]
 spec = importlib.util.spec_from_file_location("c", f"/home/claude/smilefix-media/tools/{WK}_content.py"); C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
-D = pathlib.Path(f'/home/claude/smilefix-media/{WK}v'); FR = D / 'frames'; TMP = D / '_tmp'; TMP.mkdir(exist_ok=True)
+D = pathlib.Path(f'/home/claude/smilefix-media/{WK}v'); FR = D / 'frames'; TMP = D / '_tmp'; TMP.mkdir(exist_ok=True); CL = pathlib.Path('/home/claude/smilefix-media/clips')
 MAN = json.load(open(D / 'manifest.json')); SR = 44100; FPS = 30; XF = 0.35; CTA = 3.0
 mtof = lambda m: 440 * 2 ** ((m - 69) / 12)
 
@@ -53,6 +53,13 @@ def jingle():
 
 def scene_clip(vid, si, frames):
     out = TMP / f'{vid}_{si}.mp4'; cine = frames[0][2]
+    if cine:  # clip AI reale + overlay grafico trasparente
+        name, start = cine.split(':'); p, dur, _ = frames[0]
+        fc = ("[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,eq=contrast=1.06:saturation=1.08,"
+              "vignette=PI/6[b];[1:v]format=rgba[o];[b][o]overlay=0:0,format=yuv420p[v]")
+        subprocess.run(['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-ss', start, '-t', f'{dur:.2f}', '-i', str(CL / f'{name}.mp4'), '-loop', '1', '-t', f'{dur:.2f}', '-i', p,
+                        '-filter_complex', fc, '-map', '[v]', '-an', '-t', f'{dur:.2f}', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-r', str(FPS), str(out)], check=True)
+        return out, dur
     lst = TMP / f'{vid}_{si}.txt'
     with open(lst, 'w') as f:
         for p, d, _ in frames: f.write(f"file '{p}'\nduration {d}\n")
@@ -69,7 +76,7 @@ def build(vid, k):
     seq = MAN[vid]; scenes = {}
     for si, p, d, cine in seq: scenes.setdefault(si, []).append((p, d, cine))
     clips = [scene_clip(vid, si, fr) for si, fr in sorted(scenes.items())]
-    clips.append(scene_clip(vid, 99, [(str(FR / 'cta.jpg'), CTA, False)]))
+    clips.append(scene_clip(vid, 99, [(str(FR / 'cta.jpg'), CTA, '')]))
     # lunghezza totale con dissolvenze
     durs = [d for _, d in clips]; total = sum(durs) - XF * (len(durs) - 1)
     N = int(total * SR); bpm = [112, 116, 120, 124][k % 4]

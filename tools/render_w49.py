@@ -156,6 +156,15 @@ def cine_frame(img, kick, title, r):
 <div style="position:absolute;left:80px;right:80px;bottom:330px"><div style="font-size:40px;font-weight:800;letter-spacing:6px;color:{AMB};text-transform:uppercase">{kick}</div><h1 style="font-size:116px;margin-top:16px">{title}</h1></div>
 <div class="logo" style="top:190px;left:70px"><img src="{LOGO}" style="height:60px"></div>{LB}''')
 
+CLIP = {'glc': ('gavel', 0.0), 'kym': ('scooter', 0.0), 'v1': ('book_pocket', 0.0), 'v2': ('book_dash', 0.0), 'v3': ('book_pocket', 3.5), 'all': ('book_dash', 3.0),
+        'keys': ('keys', 0.5), 'scooter_end': ('scooter', 4.4)}
+def clip_overlay(kick, title, illustr=False):
+    note = '<div style="position:absolute;right:70px;bottom:170px;font-size:24px;font-weight:600;opacity:.7">Immagini illustrative</div>' if illustr else ''
+    return f'''<html><head><style>{CSS}</style></head><body class="dark" style="width:1080px;height:1920px;background:transparent">
+<div style="position:absolute;inset:0;background:linear-gradient(rgba(5,12,20,.35),transparent 25%,transparent 50%,rgba(5,12,20,.92) 80%)"></div>
+<div class="logo" style="top:190px;left:70px"><img src="{LOGO}" style="height:60px"></div>
+<div style="position:absolute;left:80px;right:80px;bottom:330px"><div style="font-size:40px;font-weight:800;letter-spacing:6px;color:{AMB};text-transform:uppercase;text-shadow:0 2px 12px #000">{kick}</div><h1 style="font-size:116px;margin-top:16px;text-shadow:0 4px 24px rgba(0,0,0,.6)">{title}</h1></div>{note}{LB}</body></html>'''
+
 def scene_frames(sc, r, idx, tot):
     """Ritorna una lista di (html, secondi): le liste si rivelano un punto alla volta (chunking)."""
     k = sc[0]; H = vhead(r, idx, tot); F = []
@@ -182,8 +191,8 @@ def scene_frames(sc, r, idx, tot):
         base = f'<div style="position:absolute;left:70px;top:400px">{chip("C", 1.1).replace(RN["C"], "QUIZ")}</div><h1 style="position:absolute;left:70px;right:70px;top:520px;font-size:96px">{q}</h1>'
         F.append((wrap(base + f'<div style="position:absolute;left:70px;right:70px;top:1050px">{quiz_html(("", opts, -1), r, 1.45)}</div>'), 2.4))
         F.append((wrap(base + f'<div style="position:absolute;left:70px;right:70px;top:1050px">{quiz_html(("", opts, ok), r, 1.45)}</div>'), 1.8))
-    elif k == 'cine':
-        F.append((cine_frame(sc[1], sc[2], sc[3], r), 3.2))
+    elif k in ('cine', 'clip'):
+        F.append((clip_overlay(sc[2], sc[3], sc[1] in ('glc', 'kym', 'keys', 'scooter_end')), 3.4))
     return F
 
 def cta_frame():
@@ -205,7 +214,7 @@ if __name__ == '__main__':
         vid, r, scenes = v[0], v[1], v[2]; seq = []
         for si, sc in enumerate(scenes):
             for fi, (h, dur) in enumerate(scene_frames(sc, r, si, len(scenes) + 1)):
-                p = FR / f'{vid}_{si}_{fi}.jpg'; pages[p] = h; seq.append((si, str(p), dur, sc[0] == 'cine'))
+                p = FR / f'{vid}_{si}_{fi}.jpg'; pages[p.with_suffix('.png') if sc[0] in ('cine', 'clip') else p] = h; seq.append((si, str(p).replace('.jpg', '.png') if sc[0] in ('cine', 'clip') else str(p), dur, ('%s:%s' % CLIP[sc[1]]) if sc[0] in ('cine', 'clip') else ''))
         manifest[vid] = seq
     pages[FR / 'cta.jpg'] = cta_frame()
     only = sys.argv[2:]
@@ -215,7 +224,8 @@ if __name__ == '__main__':
             if only and not any(o in path.name for o in only): continue
             w, hh = map(int, re.search(r'<body class="\w+" style="width:(\d+)px;height:(\d+)px', h).groups())
             pg.set_viewport_size({'width': w, 'height': hh}); pg.set_content(h); pg.wait_for_timeout(80)
-            pg.screenshot(path=str(path), type='jpeg', quality=90)
+            if path.suffix == '.png': pg.screenshot(path=str(path), omit_background=True)
+            else: pg.screenshot(path=str(path), type='jpeg', quality=90)
         b.close()
     import json; json.dump(manifest, open(FR.parent / 'manifest.json', 'w'))
     print(len(pages), 'immagini')

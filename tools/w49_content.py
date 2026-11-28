@@ -241,7 +241,7 @@ TT = [
  # LUN 30
  ("t01", "D", [("hook", "Difetto comune", "1.2 PureTech:<br><em>cosa sapere</em>"), ("defect", "1.2 PureTech", "208 · C3 · Corsa · 2008", "Cinghia a bagno d'olio + consumo olio", "Garanzia fino a 10 anni / 180.000 km"), ("list", "Prima di comprare", ["Libretto tagliandi", "Tagliandi come previsto", "Livello dell'olio"])],
   "1.2 PureTech usato: cosa controllare 🔍 Fonte: Stellantis"),
- ("t02", "A", [("cine", "glc", "Dall'asta", "Mercedes GLC<br><em>220d 4Matic</em>"), ("lot",) + GLC, ("big", "Per partecipare", "entro mer 2/12", "servono cauzione e documenti")],
+ ("t02", "A", [("cine", "glc", "Dall'asta", "Mercedes GLC<br><em>220d 4Matic</em>"), ("lot",) + GLC, ("clip", "keys", "Immagina", "di ritirarla<br><em>sotto casa</em>"), ("big", "Per partecipare", "entro mer 2/12", "servono cauzione e documenti")],
   "GLC 220d dall'asta: 26.900 € chiavi in mano 🔨 Stima se aggiudicata alla base"),
  ("t03", "C", [("quiz", "Cosa chiedi PRIMA di partire?", ["Il colore", "I tagliandi", "Se è lavata"], 1), ("list", "I 4 documenti", ["Libretto", "Tagliandi", "Revisione", "Visura PRA"])],
   "Auto usata: 4 documenti da chiedere al telefono 📞"),
@@ -250,7 +250,7 @@ TT = [
  # MAR 1
  ("t05", "D", [("hook", "Ford 1.0 EcoBoost", "Guarda <em>l'anno</em>"), ("defect", "1.0 EcoBoost", "Fiesta · Focus · EcoSport", "Prima del 2018: cinghia a bagno d'olio", "Mild hybrid: catena"), ("quiz", "EcoSport 2017-2024?", ["Catena", "Sempre cinghia"], 1)],
   "Ford EcoBoost 1.0 usato: conta l'anno 📅 Fonte: alVolante"),
- ("t06", "A", [("cine", "kym", "Dall'asta", "Kymco AK 550<br><em>maxiscooter</em>"), ("lot",) + KYM, ("big", "C'è tempo fino al", "18/12", "per valutarlo con calma")],
+ ("t06", "A", [("cine", "kym", "Dall'asta", "Kymco AK 550<br><em>maxiscooter</em>"), ("lot",) + KYM, ("clip", "scooter_end", "Immagina", "il primo giro<br><em>dell'anno</em>"), ("big", "C'è tempo fino al", "18/12", "per valutarlo con calma")],
   "Kymco AK 550 dall'asta: 3.500 € chiavi in mano 🛵"),
  ("t07", "C", [("hook", "Il motore è già caldo?", "<em>Tienilo a mente</em>"), ("list", "A freddo senti", ["Rumori all'avvio", "Fumo", "Minimo irregolare", "Spie"])],
   "Perché provare l'auto usata a motore freddo ❄️"),
@@ -259,7 +259,7 @@ TT = [
  # MER 2
  ("t09", "D", [("hook", "1.2 TCe benzina", "Occhio <em>all'olio</em>"), ("defect", "Renault 1.2 TCe", "Clio · Captur · Qashqai", "Consumo d'olio 2012-2019", "Olio basso = catena a rischio"), ("list", "Controlla", ["Astina dell'olio", "Rabbocchi frequenti?"])],
   "Renault/Nissan 1.2 TCe: il controllo dell'olio 🛢️"),
- ("t10", "A", [("cine", "glc", "Ultimo giorno", "GLC 220d:<br><em>scrivici oggi</em>"), ("lot",) + GLC],
+ ("t10", "A", [("cine", "glc", "Ultimo giorno", "GLC 220d:<br><em>scrivici oggi</em>"), ("lot",) + GLC, ("clip", "keys", "Immagina", "di ritirarla<br><em>sotto casa</em>")],
   "GLC 220d: ultimo giorno per scriverci ⏰"),
  ("t11", "C", [("hook", "Prova su strada", "Spegni <em>la radio</em>"), ("list", "Ascolta", ["Frizione", "Cambio", "Sterzo", "Freni", "Sospensioni"])],
   "Prova su strada: 5 cose da ascoltare 🛣️"),
@@ -268,7 +268,7 @@ TT = [
  # VEN 4
  ("t13", "D", [("hook", "BMW diesel", "Ascoltala <em>a freddo</em>"), ("defect", "BMW 2.0d N47", "Serie 1 · Serie 3 · X1", "Catena di distribuzione", "Tintinnio metallico all'avvio")],
   "BMW N47: il rumore da non ignorare 👂"),
- ("t14", "A", [("cine", "kym", "Fino al 18/12", "Kymco AK 550"), ("lot",) + KYM],
+ ("t14", "A", [("cine", "kym", "Fino al 18/12", "Kymco AK 550"), ("lot",) + KYM, ("clip", "scooter_end", "Immagina", "il primo giro<br><em>dell'anno</em>")],
   "Kymco AK 550: in asta fino al 18 dicembre 🛵"),
  ("t15", "C", [("quiz", "Km scalati: dove controlli?", ["Sul cruscotto", "Portale dell'Automobilista", "Chiedi al venditore"], 1), ("list", "In 2 minuti", ["Inserisci la targa", "Km a ogni revisione", "Confronta"])],
   "Km scalati: il controllo da 2 minuti 🚩"),
@@ -294,7 +294,7 @@ YT = [
   "1.2 PureTech usato: difetto e garanzia estesa #shorts", "Stellantis ha esteso la garanzia sui PureTech 1.0 e 1.2 fino a 10 anni o 180.000 km per degrado della cinghia e consumo d'olio (fonte: Stellantis)."),
  ("y03", "L", [("cine", "v1", "Guide da tasca SmileFix", "Vol. 1"), ("book", 1, "Prima di andare a vederla", ["Leggere un annuncio", "Targa e chilometri", "La telefonata giusta"])],
   "Auto usata: prima di andare a vederla (Vol. 1) #shorts", "Guide da tasca SmileFix, Vol. 1.\n\n📚 " + AMZ[1]),
- ("y04", "A", [("cine", "glc", "Dall'asta", "Mercedes GLC 220d"), ("lot",) + GLC],
+ ("y04", "A", [("cine", "glc", "Dall'asta", "Mercedes GLC 220d"), ("lot",) + GLC, ("clip", "keys", "Immagina", "di ritirarla<br><em>sotto casa</em>")],
   "Mercedes GLC 220d dall'asta: prezzo chiavi in mano #shorts", "Mercedes GLC 220d 4Matic 2021: 26.900 € chiavi in mano stimati, valore di mercato 33.000 €. Stima se aggiudicata alla base d'asta; esito non garantito."),
  # MAR 1
  ("y05", "D", [("hook", "Ford EcoBoost 1.0", "Cinghia <em>o catena?</em>"), ("defect", "1.0 EcoBoost", "Fiesta · Focus · Kuga · EcoSport", "Prima del 2018: cinghia a bagno d'olio", "Mild hybrid: catena")],
