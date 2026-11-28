@@ -20,10 +20,16 @@ def html(c):
     esito = c.get('tipo') == 'esito'
     badge = '🔨 ASTA CONCLUSA' if esito else "🔨 OCCASIONE DALL'ASTA"
     label = c.get('label_prezzo') or ('Con noi chiavi in mano' if esito else 'Te la portiamo a casa con')
-    esito_pill = f'<div class="pill">{c["esito"]}</div>' if esito and c.get('esito') else ''
+    esito_pill = f'<div class="pill">{c["esito"]}</div>' if c.get('esito') else ''
     bottom = c.get('verdetto') if esito else 'Scrivici "ASTA" · smilefixbroker.com'
     foot = c.get('nota') or ("Esempio su un'asta giudiziaria conclusa. Prezzi chiavi in mano stimati con il metodo SmileFix (diritti, passaggio, rimessa in strada, servizio incluso)." if esito else
             "Prezzo stimato chiavi in mano, servizio SmileFix incluso, se aggiudicata alla base d'asta. L'esito dell'asta non è garantito.")
+    if c.get('hook'):
+        mkt_html = f'<div class="mkt"><span>{c["hook"]}</span></div>'
+    elif c.get('mercato'):
+        mkt_html = f'<div class="mkt">Valore di mercato <span>{c["mercato"]}</span></div>'
+    else:
+        mkt_html = ''
     top_title = 230 if esito else 245
     price_top = 640 if esito else 600
     return f"""<html><head><meta charset="utf-8"><style>
@@ -49,7 +55,7 @@ display:flex;align-items:center;justify-content:center;text-align:center;font-we
 <div class="logo"><img src="{LOGO}"></div><div class="badge">{badge}</div>
 <div class="cat">{c.get('categoria','AUTO')}</div><h1>{c['titolo']}</h1><div class="sub">{c.get('sottotitolo','')}</div>{esito_pill}
 <div class="price"><div class="l">{label}</div><div class="v">{c['prezzo']}</div></div>
-<div class="mkt">Valore di mercato <span>{c['mercato']}</span></div>
+{mkt_html}
 <div class="cta">{bottom}</div><div class="foot">{foot}</div>
 </body></html>"""
 
