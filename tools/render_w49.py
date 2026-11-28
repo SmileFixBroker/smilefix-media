@@ -84,37 +84,6 @@ def block(kind, data, r, s=1.0, skin='dark'):
     if kind == 'lot': return lot_html(data, s)
     if kind == 'quiz': return quiz_html(data, r, s)
 
-def ig_html(it):
-    r, kind, kick, title, data, src = it[:6]
-    return page(1080, 1350, 'dark', f'''<div class="logo" style="top:48px;left:60px"><img src="{LOGO}" style="height:58px"></div>
-<div style="position:absolute;right:60px;top:62px">{chip(r, .9)}</div>
-<div style="position:absolute;left:64px;top:178px;font-size:30px;font-weight:800;color:{AMB};letter-spacing:2px;text-transform:uppercase">{kick}</div>
-<h1 style="position:absolute;left:64px;right:64px;top:228px;font-size:84px">{title}</h1>
-<div style="position:absolute;left:64px;right:64px;top:{520 if kind!='book' else 560}px">{block(kind, data, r, .95 if kind=='book' else 1.1)}</div>
-<div class="src" style="left:64px;bottom:118px;font-size:24px">{src}</div>
-<div class="bar" style="height:84px;padding:0 64px;font-size:28px"><span>📌 Salva il post</span><span>🔎 {C.LINK}</span></div>''')
-
-def fb_html(it):
-    r, kind, head, title, data, src = it[:6]
-    return page(1080, 1350, 'light', f'''<div style="position:absolute;left:0;top:0;bottom:0;width:22px;background:{RC[r]}"></div>
-<div class="logo" style="top:50px;left:70px;box-shadow:none;border:2px solid #e4dccb"><img src="{LOGO}" style="height:58px"></div>
-<div style="position:absolute;right:70px;top:64px">{chip(r, .85)}</div>
-<div style="position:absolute;left:72px;top:188px;font-size:28px;font-weight:800;letter-spacing:2px;text-transform:uppercase;opacity:.65">{head}</div>
-<h1 style="position:absolute;left:70px;right:70px;top:236px;font-size:72px;line-height:1.06">{title}</h1>
-<div style="position:absolute;left:70px;right:70px;top:{540 if kind!='book' else 580}px">{block(kind, data, r, .8 if kind=='book' else 1.02, 'light')}</div>
-<div class="src" style="left:72px;bottom:116px;font-size:24px">{src}</div>
-<div class="bar" style="height:80px;padding:0 72px;font-size:26px"><span>SmileFix Broker · report settimanale</span><span>🔎 {C.LINK}</span></div>''')
-
-def pin_html(it):
-    d, r, title, items, src = it[:5]
-    return page(1000, 1500, 'dark', f'''<div class="logo" style="top:50px;left:56px"><img src="{LOGO}" style="height:56px"></div>
-<div style="position:absolute;right:56px;top:62px">{chip(r, .8)}</div>
-<div style="position:absolute;left:58px;top:180px;font-size:26px;font-weight:900;letter-spacing:3px;color:{AMB}">GUIDA DA SALVARE</div>
-<h1 style="position:absolute;left:56px;right:56px;top:228px;font-size:72px">{title}</h1>
-<div style="position:absolute;left:56px;right:56px;top:640px">{items_html(items, r, .95)}</div>
-<div class="src" style="left:58px;bottom:110px;font-size:22px">{src}</div>
-<div class="bar" style="height:78px;padding:0 56px;font-size:26px"><span>📌 Salva la guida</span><span>🔎 {C.LINK}</span></div>''')
-
 def tg_html(it):
     d, r, title, rows, src = it
     rr = ''.join(f'<div style="display:flex;gap:26px;border-bottom:2px solid rgba(255,255,255,.12);padding:18px 0"><span style="color:{RC[r]};font-weight:900;font-size:34px">0{i+1}</span><span style="font-size:36px;font-weight:700">{x}</span></div>' for i, x in enumerate(rows))
@@ -135,6 +104,60 @@ def story_html(it):
 <div style="position:absolute;left:70px;right:70px;top:960px">{o}</div>
 <div style="position:absolute;left:72px;right:70px;bottom:300px;font-size:42px;font-weight:800;opacity:.85">{foot}</div>
 <div class="bar" style="height:110px;padding:0 70px;font-size:38px;bottom:150px"><span>SmileFix</span><span>🔎 {C.LINK}</span></div>''')
+
+
+PH = '/home/claude/smilefix-media/photos/'
+_phc = {}
+def photo(n):
+    if n not in _phc: _phc[n] = b64(PH + n + '.jpg', 'jpeg')
+    return _phc[n]
+PH_IG = ['docs','enginebay','book_pocket_2','gavel_1.2','phone','turbo','scooter_1','frost','book_dash_1','dipstick','cafebook','steering','stethoscope','keys_3.5','book_dash_6',
+         'keys_tag','gear','odometer','cafebook','gavel_5','battery','book_pocket_6','scooter_6','turbo','handshake']
+PH_FB = ['enginebay','docs','gavel_1.2','book_pocket_2','turbo','scooter_1','book_dash_1','dipstick','frost','keys_tag','steering','stethoscope','cafebook','keys_3.5','phone',
+         'cafebook','gavel_5','odometer','gear','book_dash_6','scooter_6','battery','turbo','book_pocket_6','keys_tag']
+PH_PIN = ['docs','enginebay','steering','cafebook','handshake']
+ILL = ('gavel','keys_3','scooter')
+
+def ig_html(i, it):
+    r, kind, kick, title, data, src = it[:6]; ph = PH_IG[i]
+    note = '<div style="position:absolute;right:30px;top:560px;font-size:18px;font-weight:600;opacity:.7">Immagine illustrativa</div>' if ph.startswith(ILL) else ''
+    sc = {'book': .8, 'lot': .9, 'quiz': .95}.get(kind, 1.0)
+    return page(1080, 1350, 'dark', f'''<div style="position:absolute;left:0;right:0;top:0;height:640px;background:url({photo(ph)}) center 40%/cover"></div>
+<div style="position:absolute;left:0;right:0;top:0;height:645px;background:linear-gradient(rgba(10,27,42,.55),rgba(10,27,42,0) 30%,rgba(10,27,42,0) 45%,{NAVY2} 100%)"></div>{note}
+<div class="logo" style="top:40px;left:52px"><img src="{LOGO}" style="height:56px"></div>
+<div style="position:absolute;right:52px;top:52px">{chip(r, .9)}</div>
+<div style="position:absolute;left:60px;right:60px;top:380px"><div style="font-size:28px;font-weight:800;color:{AMB};letter-spacing:2px;text-transform:uppercase;text-shadow:0 2px 10px #000">{kick}</div>
+<h1 style="font-size:76px;margin-top:10px;text-shadow:0 4px 20px rgba(0,0,0,.6)">{title}</h1></div>
+<div style="position:absolute;left:0;right:0;top:640px;bottom:0;background:{NAVY2}"></div>
+<div style="position:absolute;left:60px;right:60px;top:{676 if kind!='book' else 690}px">{block(kind, data, r, sc)}</div>
+<div class="src" style="left:60px;bottom:100px;font-size:22px">{src}</div>
+<div class="bar" style="height:76px;padding:0 60px;font-size:26px"><span>📌 Salva il post</span><span>🔎 {C.LINK}</span></div>''')
+
+def fb_html(i, it):
+    r, kind, head, title, data, src = it[:6]; ph = PH_FB[i]
+    note = '<div style="position:absolute;right:24px;top:470px;font-size:17px;font-weight:600;color:#fff;opacity:.8">Immagine illustrativa</div>' if ph.startswith(ILL) else ''
+    sc = {'book': .72, 'lot': .8, 'quiz': .85}.get(kind, .9)
+    return page(1080, 1350, 'light', f'''<div style="position:absolute;left:0;right:0;top:0;height:500px;background:url({photo(ph)}) center 45%/cover"></div>{note}
+<div style="position:absolute;left:0;right:0;top:500px;height:12px;background:{RC[r]}"></div>
+<div class="logo" style="top:36px;left:50px"><img src="{LOGO}" style="height:54px"></div>
+<div style="position:absolute;right:50px;top:48px">{chip(r, .85)}</div>
+<div style="position:absolute;left:62px;top:548px;font-size:24px;font-weight:800;letter-spacing:2px;text-transform:uppercase;opacity:.65">{head}</div>
+<h1 style="position:absolute;left:60px;right:60px;top:588px;font-size:62px;line-height:1.06">{title}</h1>
+<div style="position:absolute;left:60px;right:60px;top:{770 if kind!='book' else 760}px">{block(kind, data, r, sc, 'light')}</div>
+<div class="src" style="left:62px;bottom:100px;font-size:22px">{src}</div>
+<div class="bar" style="height:76px;padding:0 62px;font-size:24px"><span>SmileFix Broker · report settimanale</span><span>🔎 {C.LINK}</span></div>''')
+
+def pin_html(i, it):
+    d, r, title, items, src = it[:5]; ph = PH_PIN[i]
+    return page(1000, 1500, 'dark', f'''<div style="position:absolute;left:0;right:0;top:0;height:620px;background:url({photo(ph)}) center 40%/cover"></div>
+<div style="position:absolute;left:0;right:0;top:0;height:625px;background:linear-gradient(rgba(10,27,42,.5),rgba(10,27,42,0) 30%,rgba(10,27,42,0) 40%,{NAVY2} 100%)"></div>
+<div style="position:absolute;left:0;right:0;top:620px;bottom:0;background:{NAVY2}"></div>
+<div class="logo" style="top:40px;left:50px"><img src="{LOGO}" style="height:54px"></div>
+<div style="position:absolute;right:50px;top:52px">{chip(r, .8)}</div>
+<div style="position:absolute;left:52px;right:52px;top:380px"><div style="font-size:24px;font-weight:900;letter-spacing:3px;color:{AMB}">GUIDA DA SALVARE</div><h1 style="font-size:62px;margin-top:10px;text-shadow:0 4px 20px rgba(0,0,0,.6)">{title}</h1></div>
+<div style="position:absolute;left:52px;right:52px;top:700px">{items_html(items, r, .95)}</div>
+<div class="src" style="left:54px;bottom:100px;font-size:22px">{src}</div>
+<div class="bar" style="height:74px;padding:0 52px;font-size:25px"><span>📌 Salva la guida</span><span>🔎 {C.LINK}</span></div>''')
 
 # ---------- fotogrammi video (1080x1920) ----------
 LB = '<div style="position:absolute;left:0;right:0;top:0;height:150px;background:#000"></div><div style="position:absolute;left:0;right:0;bottom:0;height:150px;background:#000"></div>'
@@ -204,9 +227,9 @@ def cta_frame():
 
 if __name__ == '__main__':
     pages = {}
-    for i, it in enumerate(C.IG): pages[OUT / f'ig_{i+1:02d}.jpg'] = ig_html(it)
-    for i, it in enumerate(C.FB): pages[OUT / f'fb_{i+1:02d}.jpg'] = fb_html(it)
-    for i, it in enumerate(C.PIN): pages[OUT / f'pin_{i+1:02d}.jpg'] = pin_html(it)
+    for i, it in enumerate(C.IG): pages[OUT / f'ig_{i+1:02d}.jpg'] = ig_html(i, it)
+    for i, it in enumerate(C.FB): pages[OUT / f'fb_{i+1:02d}.jpg'] = fb_html(i, it)
+    for i, it in enumerate(C.PIN): pages[OUT / f'pin_{i+1:02d}.jpg'] = pin_html(i, it)
     for i, it in enumerate(C.TG): pages[OUT / f'tg_{i+1:02d}.jpg'] = tg_html(it)
     for i, it in enumerate(C.ST): pages[OUT / f'story_{i+1:02d}.jpg'] = story_html(it)
     manifest = {}
