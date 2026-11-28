@@ -12,9 +12,9 @@ def lot(d,s=1.0):
 <div style="margin-top:{26*s}px;display:inline-block;background:{R.AMB};color:{R.NAVY};border-radius:12px;padding:8px 18px;font-size:{30*s}px;font-weight:900">{feat}</div></div>'''
 R.lot_html=lot
 items={
- 'esempio3_spacestar':('keys_3.5',['A','lot','Esempio di calcolo','Mitsubishi<br>Space Star 1.0',('','City car · 2015 · 61.486 km','4.300 €','✅ Solo 61.000 km, 2 chiavi',''),'Stima chiavi in mano con il metodo SmileFix. Esempio di calcolo.']),
- 'esempio3_fiestavan':('gavel_1.2',['A','lot','Esempio di calcolo','Ford Fiesta Van<br>1.5 TDCi',('','Autocarro 2 posti · 2016 · 130.937 km','4.450 €','✅ 1 proprietario, Euro 6','Te lo portiamo'),'Stima chiavi in mano con il metodo SmileFix. Esempio di calcolo.']),
- 'esempio3_sandero':('keys_tag',['A','lot','Esempio di calcolo','Dacia Sandero<br>Stepway 0.9 TCe',('','Crossover · 2015 · 134.259 km','4.250 €','✅ Revisione valida fino al 2027',''),'Stima chiavi in mano con il metodo SmileFix. Esempio di calcolo.']),
+ 'esempio4_spacestar':('keys_3.5',['A','lot','Esempio di calcolo','Mitsubishi<br>Space Star 1.0',('','City car · 2015 · 61.486 km','4.300 €','✅ Solo 61.000 km, 2 chiavi',''),'Prezzo stimato chiavi in mano: dipende dall\'esito dell\'asta, che non è garantito.']),
+ 'esempio4_fiestavan':('gavel_1.2',['A','lot','Esempio di calcolo','Ford Fiesta Van<br>1.5 TDCi',('','Autocarro 2 posti · 2016 · 130.937 km','4.450 €','✅ 1 proprietario, Euro 6','Te lo portiamo'),'Prezzo stimato chiavi in mano: dipende dall\'esito dell\'asta, che non è garantito.']),
+ 'esempio4_sandero':('keys_tag',['A','lot','Esempio di calcolo','Dacia Sandero<br>Stepway 0.9 TCe',('','Crossover · 2015 · 134.259 km','4.250 €','✅ Revisione valida fino al 2027',''),'Prezzo stimato chiavi in mano: dipende dall\'esito dell\'asta, che non è garantito.']),
 }
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1080,'height':1350})
