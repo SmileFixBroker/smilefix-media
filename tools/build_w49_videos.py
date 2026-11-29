@@ -110,13 +110,13 @@ def build(vid, k):
     # lunghezza totale con dissolvenze
     durs = [d for _, d in clips]; total = sum(durs) - XF * (len(durs) - 1)
     N = int(total * SR)
-    mu = music(N, vid, RUB.get(vid, 'C'), drop_at=0.45, cta_at=total - CTA) * 0.55
+    mu = genre_music(N, vid, cta_at=total - CTA) * 0.55
     J = jingle(); js = N - len(J) - int(.15 * SR)
-    mu[js:] *= np.linspace(1, 0.25, N - js)               # la musica si apre al jingle
-    mix = mu.copy(); mix[js:js + len(J)] += J * 0.6
-    mix[:int(.05 * SR)] *= np.linspace(0, 1, int(.05 * SR)); mix[-int(.4 * SR):] *= np.linspace(1, 0, int(.4 * SR))
+    mu[js:] *= np.linspace(1, 0.25, N - js)[:, None]       # la musica si apre al jingle
+    mix = mu.copy(); mix[js:js + len(J)] += (J * 0.6)[:, None]
+    mix[:int(.05 * SR)] *= np.linspace(0, 1, int(.05 * SR))[:, None]; mix[-int(.4 * SR):] *= np.linspace(1, 0, int(.4 * SR))[:, None]
     mix /= max(1.0, np.max(np.abs(mix)) / 0.95)
-    wav = TMP / f'{vid}.wav'; sf.write(wav, np.stack([mix, mix], 1), SR)
+    wav = TMP / f'{vid}.wav'; sf.write(wav, mix, SR)
     cmd = ['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error']
     for c, _ in clips: cmd += ['-i', str(c)]
     cmd += ['-i', str(wav)]; filt = []; last = '[0:v]'; off = 0
@@ -130,6 +130,33 @@ def build(vid, k):
     return round(total, 1)
 
 RUB = {v[0]: v[1] for v in C.TT + C.YT}
+
+# GENERI MUSICALI (Enea 29/11): pop, rock, metal, funk, epico, lo-fi, reggaeton, synthwave, acustico, trap, tropical,
+# scelti in base a rubrica e pubblico del social; mai lo stesso genere due volte di fila sullo stesso social.
+import sys as _sys; _sys.path.insert(0, '/home/claude/smilefix-media/tools'); import music_genres as MG
+GEN_TT = {'A': ['epico', 'rock', 'funk', 'synthwave', 'trap'], 'D': ['metal', 'rock', 'trap', 'epico', 'synthwave'],
+          'L': ['pop', 'tropical', 'acustico', 'funk', 'dembow'], 'C': ['pop', 'dembow', 'funk', 'tropical', 'trap', 'synthwave']}
+GEN_YT = {'A': ['epico', 'rock', 'synthwave', 'funk'], 'D': ['rock', 'epico', 'metal', 'lofi'],
+          'L': ['acustico', 'pop', 'lofi', 'tropical'], 'C': ['pop', 'acustico', 'lofi', 'funk', 'rock']}
+def assign_genres(videos):
+    out, used, last = {}, {}, {}
+    for v in sorted(videos, key=lambda x: (x[0][0], int(x[0][1:]))):
+        vid, rub = v[0], v[1]; plat = vid[0]; pool = (GEN_TT if plat == 't' else GEN_YT).get(rub, GEN_TT['C'])
+        cand = [g for g in pool if g != last.get(plat)] or pool
+        h = int(hashlib.sha256(vid.encode()).hexdigest(), 16)
+        g = min(cand, key=lambda g: (used.get((plat, g), 0), (h >> (pool.index(g) * 3)) % 7))
+        out[vid] = g; used[(plat, g)] = used.get((plat, g), 0) + 1; last[plat] = g
+    return out
+def genre_music(N, vid, cta_at):
+    g = GENRE[vid]; h = int(hashlib.sha256(vid.encode()).hexdigest(), 16)
+    x = MG.render(g, N / SR + 0.05, seed=h % 2**31, key=(h % 7) - 3, drop_at=0.45)[:N]   # stereo, colonna sonora
+    if len(x) < N: x = np.pad(x, ((0, N - len(x)), (0, 0)))
+    return x / (np.max(np.abs(x)) + 1e-9)
+def hp_rise(rng, L):
+    r = rng.standard_normal(L) * np.linspace(0, 1, L) ** 2
+    return signal.lfilter(*signal.butter(2, 2500 / (SR / 2), 'high'), r)
+GENRE = assign_genres(C.TT + C.YT)
+print('generi:', GENRE, flush=True)
 only = sys.argv[2:]
 for k, v in enumerate(C.TT + C.YT):
     if only and v[0] not in only: continue
