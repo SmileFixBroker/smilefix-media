@@ -7,7 +7,7 @@ OUT = pathlib.Path(f'/home/claude/smilefix-media/{WK}'); OUT.mkdir(exist_ok=True
 FR = pathlib.Path(f'/home/claude/smilefix-media/{WK}v/frames'); FR.mkdir(parents=True, exist_ok=True)
 b64 = lambda p, m='png': f'data:image/{m};base64,' + base64.b64encode(open(p, 'rb').read()).decode()
 LOGO = b64('/tmp/site/img/logo-smilefix.png')
-COV = {i: b64(f'/home/claude/tiktokshop/v{i}.png') for i in (1, 2, 3)}
+COV = {i: b64(f'/home/claude/tiktokshop/v{i}.png') for i in (1, 2, 3, 4)}
 NAVY, NAVY2, AMB, CREAM, INK = '#10283C', '#0A1B2A', '#FFB000', '#F7F3EA', '#10283C'
 OK, KO = '#2BB673', '#E5484D'
 # colore della rubrica (sistema semaforo: rosso solo per difetti/attenzione, verde solo per "conviene")
@@ -166,7 +166,7 @@ def vhead(r, idx, tot):
     return f'<div class="logo" style="top:110px;left:70px"><img src="{LOGO}" style="height:64px"></div><div style="position:absolute;right:70px;top:128px">{chip(r, .9)}</div><div style="position:absolute;left:70px;top:236px;display:flex;gap:10px">{dots}</div>'
 
 def cine_frame(img, kick, title, r):
-    if img in ('v1', 'v2', 'v3', 'all'):
+    if img in ('v1', 'v2', 'v3', 'v4', 'all'):
         v = 0 if img == 'all' else int(img[1])
         visual = f'<div style="position:absolute;left:0;right:0;top:470px;display:flex;justify-content:center">{covers_html(v, 900) if v else covers_html(0, 760)}</div>'
         glow = f'radial-gradient(60% 40% at 50% 45%,rgba(255,176,0,.28),transparent 70%)'
@@ -179,7 +179,7 @@ def cine_frame(img, kick, title, r):
 <div style="position:absolute;left:80px;right:80px;bottom:330px"><div style="font-size:40px;font-weight:800;letter-spacing:6px;color:{AMB};text-transform:uppercase">{kick}</div><h1 style="font-size:116px;margin-top:16px">{title}</h1></div>
 <div class="logo" style="top:190px;left:70px"><img src="{LOGO}" style="height:60px"></div>{LB}''')
 
-CLIP = {'glc': ('gavel', 0.0), 'kym': ('scooter', 0.0), 'v1': ('book_pocket', 0.0), 'v2': ('book_dash', 0.0), 'v3': ('book_pocket', 3.5), 'all': ('book_dash', 3.0),
+CLIP = {'glc': ('gavel', 0.0), 'kym': ('scooter', 0.0), 'v1': ('book_pocket', 0.0), 'v2': ('book_dash', 0.0), 'v3': ('book_pocket', 3.5), 'all': ('book_dash', 3.0), 'v4': ('book_pocket', 1.5),
         'keys': ('keys', 0.5), 'scooter_end': ('scooter', 4.4)}
 def clip_overlay(kick, title, illustr=False):
     note = '<div style="position:absolute;right:70px;bottom:170px;font-size:24px;font-weight:600;opacity:.7">Immagini illustrative</div>' if illustr else ''
