@@ -59,6 +59,21 @@ h1{{position:absolute;left:60px;right:60px;font-weight:900;letter-spacing:-2px;l
 .cnt{{position:absolute;left:0;right:0;bottom:70px;text-align:center;font-weight:900;font-size:36px}}
 """
 
+VDIR = OUT / 'voice'
+PITCH = {'moto': (1.33, 1.06), 'auto': (1.2, 1.03), 'furgone': (0.86, 0.97)}
+def cartoon(src, who):
+    pt, tp = PITCH[who]; tmp = VDIR / f'_c_{src}'
+    subprocess.run(['ffmpeg', '-y', '-hide_banner', '-loglevel', 'error', '-i', str(VDIR / src), '-af',
+                    f'aresample=44100,rubberband=pitch={pt}:tempo={tp}:formant=shifted,highpass=f=90,acompressor=threshold=-18dB:ratio=3,loudnorm=I=-16:TP=-1.5',
+                    '-ac', '1', '-ar', str(SR), str(tmp)], check=True)
+    x, _ = sf.read(tmp); tmp.unlink(); return x
+VOICES = {}
+def voices(si):
+    if si in VOICES: return VOICES[si]
+    v = [(cartoon(f's{si+1}_p{k+1}.wav', ch[0][0]), ch[0][0]) for k, (ch, _, _) in enumerate(RAW[si][1])]
+    v.append((cartoon(f's{si+1}_tip.wav', 'furgone'), 'furgone')); v.append((cartoon('end.wav', 'auto'), 'auto'))
+    VOICES[si] = v; return v
+
 def ease(x): x = max(0, min(1, x)); return 1 - (1 - x) ** 3
 def pop(x):  # 0->1 con rimbalzo
     x = max(0, min(1, x)); return 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2 if x < 1 else 1
@@ -94,11 +109,12 @@ def frame_html(si, t, scenes):
         return (top + f'<h1 style="top:560px;font-size:118px;transform:scale({s:.3f});transform-origin:0 50%">{title}</h1>'
                 f'<div class="figs" style="bottom:{220 - 160 * (1 - ease(lt / .8)):.0f}px">{figs}</div>')
     if name == 'panel':
-        chars, line, bg = data
+        chars, line, bg, vl = data
         x = (1 - ease(lt / .35)) * 1100
+        chars, line, bg, vl = data
         b = pop((lt - .3) / .4)
-        k = (lt - .45) / max(.9, len(line) / 30)
-        speaking = 0 < k < 1.15
+        k = (lt - .55) / vl
+        speaking = 0 < k < 1.0
         sc = 3.0 if len(chars) == 1 else 1.55
         small = f'<h1 style="top:150px;font-size:58px">{title.replace("<br>", " ")}</h1>'
         return (top + small + f'<div class="panel" style="background:{bg};transform:translateX({x:.0f}px)">'
@@ -107,8 +123,8 @@ def frame_html(si, t, scenes):
     if name == 'tip':
         s = pop(lt / .5)
         return (top + f'<h1 style="top:330px;font-size:96px">Il consiglio 💡</h1>'
-                f'<div class="card" style="top:560px;background:#FFE04D;font-size:62px;line-height:1.22;transform:scale({s:.3f})">{typed(tip, (lt - .3) / 1.8)}&#8203;</div>'
-                f'<div class="figs" style="bottom:120px">{figs_html([("auto", "smile"), ("moto", "wink")], lt, False, 1.2)}</div>')
+                f'<div class="card" style="top:560px;background:#FFE04D;font-size:62px;line-height:1.22;transform:scale({s:.3f})">{typed(tip, (lt - .6) / data)}&#8203;</div>'
+                f'<div class="figs" style="bottom:120px">{figs_html([("furgone", "smile"), ("auto", "wink")], lt, .6 < lt < .6 + data, 1.2)}</div>')
     # finale
     s = pop(lt / .5)
     return (f'<h1 style="top:280px;font-size:92px;text-align:center;transform:scale({s:.3f})">Prima di comprare,<br><span style="background:#FFE04D;padding:0 16px;border-radius:14px">controlla</span> 🔎</h1>'
@@ -117,13 +133,15 @@ def frame_html(si, t, scenes):
             f'<div class="cnt">Iscriviti per la prossima avventura 😄</div>')
 
 def timeline(si):
-    sc = [('title', 0.0, 2.4, None)]; t = 2.4; pops = []
-    for chars, line, bg in RAW[si][1]:
-        du = 1.5 + max(.9, len(line) / 30) + 1.3
-        sc.append(('panel', t, du, (chars, line, bg))); pops.append(t + .3); t += du
-    sc.append(('tip', t, 4.2, None)); pops.append(t); t += 4.2
-    sc.append(('end', t, 2.6, None)); t += 2.6
-    return sc, t, pops
+    V = voices(si); sc = [('title', 0.0, 2.2, None)]; t = 2.2; pops = []; vo = []
+    for k, (chars, line, bg) in enumerate(RAW[si][1]):
+        vl = len(V[k][0]) / SR; du = .55 + vl + .75
+        sc.append(('panel', t, du, (chars, line, bg, vl))); pops.append(t + .3); vo.append((t + .55, V[k][0])); t += du
+    vl = len(V[4][0]) / SR; du = .6 + vl + 1.1
+    sc.append(('tip', t, du, vl)); pops.append(t); vo.append((t + .6, V[4][0])); t += du
+    vl = len(V[5][0]) / SR; du = max(2.8, .5 + vl + 1.6)
+    sc.append(('end', t, du, None)); vo.append((t + .5, V[5][0])); t += du
+    return sc, t, (pops, vo)
 
 def sfx_pop():
     L = int(.12 * SR); tt = np.arange(L) / SR
@@ -138,11 +156,18 @@ def jingle():
         o = int(k * .11 * SR); e = min(len(J), o + L); J[o:e] += s[:e - o]
     return J / np.max(np.abs(J))
 
-def audio(si, total, pops, path):
+def audio(si, total, pv, path):
+    pops, vo = pv
     N = int(total * SR); vid = f'fumetto{si+1}'; h = int(hashlib.sha256(vid.encode()).hexdigest(), 16)
     mu = MG.render(GEN[si], total + .05, seed=h % 2**31, key=(h % 7) - 3, drop_at=.45)[:N]
     if len(mu) < N: mu = np.pad(mu, ((0, N - len(mu)), (0, 0)))
-    mu = mu / (np.max(np.abs(mu)) + 1e-9) * .5
+    mu = mu / (np.max(np.abs(mu)) + 1e-9) * .42
+    env = np.ones(N)
+    for st, x in vo:
+        o = int(st * SR); e = min(N, o + len(x)); a = max(0, o - int(.15 * SR)); z = min(N, e + int(.25 * SR)); env[a:z] = .3
+    env = np.convolve(env, np.ones(2205) / 2205, mode='same'); mu *= env[:, None]
+    for st, x in vo:
+        o = int(st * SR); e = min(N, o + len(x)); mu[o:e] += (x[:e - o] * .9)[:, None]
     P = sfx_pop()
     for p in pops:
         o = int(p * SR); e = min(N, o + len(P)); mu[o:e] += (P[:e - o] * .35)[:, None]
