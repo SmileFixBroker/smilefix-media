@@ -158,3 +158,31 @@ if __name__ == '__main__':
             pg.screenshot(path=str(OUT / f'pin_fumetto_{i:02d}.jpg'), type='jpeg', quality=90)
         b.close()
     print('ok', len(STRIPS))
+
+# --- Carosello Instagram 1080x1350 (4:5): copertina + 4 vignette (consiglio sull'ultima) ---
+CSS_C = CSS.replace('width:1000px;height:1500px', 'width:1080px;height:1350px')
+def carousel_slides(title, kicker, panels, tip, n):
+    sl = []
+    cover = (f'<div class="head"><span class="kick">{kicker}</span><span style="font-weight:900;font-size:26px">😄 Le avventure di SmileFix</span></div>'
+             f'<h1 style="top:150px;font-size:96px">{title}</h1>'
+             f'<div style="position:absolute;left:0;right:0;bottom:170px;display:flex;justify-content:space-around">{car("laugh","up",1.1)}{moto("wink","up",1.1)}{van("smile","up",1.1)}</div>'
+             f'<div class="tip" style="bottom:70px;text-align:center">Scorri 👉 la battuta è alla fine</div>')
+    sl.append(cover)
+    for i, p in enumerate(panels):
+        big = p.replace('class="panel"', 'class="panel" style="position:absolute;left:50px;right:50px;top:120px;bottom:' + ('330px' if i == 3 else '110px') + ';', 1)
+        big = big.replace('style="position:absolute;left:50px;right:50px;top:120px;bottom:330px;" style="background:', 'style="position:absolute;left:50px;right:50px;top:120px;bottom:330px;background:')
+        big = big.replace('style="position:absolute;left:50px;right:50px;top:120px;bottom:110px;" style="background:', 'style="position:absolute;left:50px;right:50px;top:120px;bottom:110px;background:')
+        s = (f'<div class="head"><span class="kick">{kicker} · {i+1}/4</span><span style="font-weight:900;font-size:26px">smilefixbroker.com</span></div>{big}')
+        if i == 3: s += f'<div class="tip" style="bottom:60px">💡 {tip}</div>'
+        sl.append(s)
+    return [f'<html><head><meta charset="utf-8"><style>{CSS_C}.panel .bubble{{font-size:46px}}.panel svg{{transform:scale(2.0);transform-origin:50% 100%}}</style></head><body>{b}</body></html>' for b in sl]
+
+def export_carousels(outdir):
+    outdir = pathlib.Path(outdir); outdir.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as p:
+        b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1080, 'height': 1350})
+        for i, (t, k, pans, tip) in enumerate(STRIPS, 1):
+            for j, h in enumerate(carousel_slides(t, k, pans, tip, i), 1):
+                pg.set_content(h); pg.wait_for_timeout(120)
+                pg.screenshot(path=str(outdir / f'ig_fumetto_{i:02d}_{j}.jpg'), type='jpeg', quality=90)
+        b.close()
