@@ -140,7 +140,7 @@ GEN_YT = {'A': ['epico', 'rock', 'synthwave', 'funk'], 'D': ['rock', 'epico', 'm
           'L': ['acustico', 'pop', 'lofi', 'tropical'], 'C': ['pop', 'acustico', 'lofi', 'funk', 'rock']}
 def assign_genres(videos):
     out, used, last = {}, {}, {}
-    for v in sorted(videos, key=lambda x: (x[0][0], int(x[0][1:]))):
+    for v in sorted(videos, key=lambda x: (x[0][0], int(''.join(ch for ch in x[0][1:] if ch.isdigit()) or 0), x[0])):
         vid, rub = v[0], v[1]; plat = vid[0]; pool = (GEN_TT if plat == 't' else GEN_YT).get(rub, GEN_TT['C'])
         cand = [g for g in pool if g != last.get(plat)] or pool
         h = int(hashlib.sha256(vid.encode()).hexdigest(), 16)

@@ -171,6 +171,7 @@ LINES = [  # (chi, file, testo)
     ('auto', 's1_p3.wav', "Ehm… ho fatto una dieta? 😅"),
     ('moto', 's1_p4.wav', "Targa sul Portale dell'Automobilista: la dieta è finita!"),
 ]
+MORALE = "Il contachilometri può dimenticare… la revisione no! 😉"
 TIP = "Con la sola targa, sul Portale dell'Automobilista vedi i km registrati a ogni revisione. Gratis, dal divano."
 
 def build_timeline(V):
@@ -183,6 +184,7 @@ def build_timeline(V):
         segs.append((who, st, L, txt)); t = st + L + .7
     tl['segs'] = segs
     tl['tip'] = (t, len(V[4]) / SR + 1.6); t += len(V[4]) / SR + 1.6
+    tl['morale'] = (t, len(V[6]) / SR + 1.5); t += len(V[6]) / SR + 1.5
     tl['end'] = (t, 3.6); t += 3.6
     return tl, t
 
@@ -269,7 +271,16 @@ def frame(t, tl, V):
                     f'<text y="70" text-anchor="middle" font-size="120" font-weight="900" fill="#fff" font-family="Inter">SmileFix</text></g>'
                     f'<text x="{W/2}" y="960" text-anchor="middle" font-size="58" font-weight="900" fill="{INK}" font-family="Inter" opacity="{ease((t-.8)/.5)}">Episodio 1 · Km scalati?</text>'
                     f'{stars(W/2, 520, t)}</g>')
-    if tip0 <= t < end0:
+    mor0, mord = tl['morale']
+    if mor0 <= t < end0:
+        q = back((t - mor0) / .6)
+        html.append(f'<rect width="{W}" height="{H}" fill="#1B2A3A" opacity="{.55*ease((t-mor0)/.4)}"/>'
+                    f'<g transform="translate({W/2},760) scale({q}) rotate({-2 + 2*math.sin((t-mor0)*2)})"><rect x="-470" y="-300" width="940" height="560" rx="40" fill="#FFF6DC" stroke="{INK}" stroke-width="10"/>'
+                    f'<text y="-180" text-anchor="middle" font-size="78" font-weight="900" fill="#E2483A" font-family="Inter">📜 Morale della favola</text>'
+                    f'<foreignObject x="-420" y="-120" width="840" height="360"><div xmlns="http://www.w3.org/1999/xhtml" style="font:900 70px Inter,sans-serif;color:{INK};text-align:center;line-height:1.18">{MORALE}</div></foreignObject></g>')
+        fs = {'x': 540, 'y': 1720, 'S': 1.0, 'eye': 1, 'mood': 'smug', 'mouth': env_at(V[6], mor0 + .5, t), 'aL': 200, 'aR': -30, 'wheel': 0}
+        html.append(char_svg('furgone', fs))
+    if tip0 <= t < mor0:
         q = back((t - tip0) / .6); ty = (t - tip0 - .5) / (tipd - 1.6)
         chars = list(TIP); shown = ''.join(chars[:int(len(chars) * max(0, min(1, ty)))])
         html.append(f'<g transform="translate({W/2},560) scale({q}) translate({-W/2},-560)"><foreignObject x="70" y="330" width="940" height="520"><div xmlns="http://www.w3.org/1999/xhtml" style="background:#FFE04D;border:8px solid {INK};border-radius:36px;padding:34px 40px;font:800 54px Inter,sans-serif;color:{INK};line-height:1.2;box-shadow:12px 12px 0 {INK}">💡 {shown}&#8203;</div></foreignObject></g>')
@@ -312,12 +323,12 @@ def jingle():
     return J / np.max(np.abs(J))
 
 def main():
-    V = [cartoon_voice(f, w) for w, f, _ in LINES] + [cartoon_voice('s1_tip.wav', 'furgone'), cartoon_voice('end.wav', 'auto')]
+    V = [cartoon_voice(f, w) for w, f, _ in LINES] + [cartoon_voice('s1_tip.wav', 'furgone'), cartoon_voice('end.wav', 'auto'), cartoon_voice('s1_morale.wav', 'furgone')]
     tl, total = build_timeline(V); N = int(total * SR); segs = tl['segs']
     mu = MG.render('funk', total + .05, seed=int(hashlib.sha256(b'cartone1').hexdigest(), 16) % 2**31, key=0, drop_at=.4)[:N]
     if len(mu) < N: mu = np.pad(mu, ((0, N - len(mu)), (0, 0)))
     mu = mu / (np.max(np.abs(mu)) + 1e-9) * .38
-    voc = [(segs[k][1], V[k]) for k in range(4)] + [(tl['tip'][0] + .5, V[4]), (tl['end'][0] + .4, V[5])]
+    voc = [(segs[k][1], V[k]) for k in range(4)] + [(tl['tip'][0] + .5, V[4]), (tl['morale'][0] + .5, V[6]), (tl['end'][0] + .4, V[5])]
     env = np.ones(N)
     for st, x in voc:
         o = int(st * SR); env[max(0, o - 6000):min(N, o + len(x) + 9000)] = .28
@@ -330,7 +341,7 @@ def main():
     add(segs[1][1] - 1.5, SFX['whoosh'](), .22); add(segs[1][1] - .2, SFX['skid'](), .2); add(segs[1][1] + .05, SFX['boing'](), .35)
     add(segs[3][1] - 1.4, SFX['whoosh'](), .3); add(segs[3][1] - .45, SFX['skid'](), .3)
     for k in range(4): add(segs[k][1] - .05, SFX['pop'](), .25)
-    add(tl['tip'][0], SFX['ding'](), .25)
+    add(tl['tip'][0], SFX['ding'](), .25); add(tl['morale'][0], SFX['boing'](), .3)
     J = jingle(); js = N - len(J) - int(.25 * SR); add(js, J, .55)
     mu[:int(.05 * SR)] *= np.linspace(0, 1, int(.05 * SR))[:, None]; mu[-int(.5 * SR):] *= np.linspace(1, 0, int(.5 * SR))[:, None]
     mu /= max(1, np.max(np.abs(mu)) / .95)

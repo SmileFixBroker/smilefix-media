@@ -80,7 +80,7 @@ def moto(mood='smile', pose='up', s=1.0):
     return f'<svg viewBox="{-40*s} {-50*s} {300*s} {240*s}" width="{300*s}" height="{240*s}">{b}</svg>'
 
 CHAR = {'auto': car, 'furgone': van, 'moto': moto}
-TAG = {'auto': ('#FFB31A', 'Auto'), 'furgone': ('#52B3E0', 'Furgone'), 'moto': ('#FF6B57', 'Moto')}
+TAG = {'auto': ('#FFB31A', 'Specchietta'), 'furgone': ('#52B3E0', 'Cofanone'), 'moto': ('#FF6B57', 'Sgommina')}
 
 def panel(chars, bubble, who_idx, bg, extra=''):
     sc = 1.45 if len(chars) == 1 else .78
@@ -110,39 +110,39 @@ h1{{position:absolute;left:44px;right:44px;top:100px;font-size:62px;font-weight:
 """
 
 def strip(title, kicker, panels, tip):
-    body = (f'<div class="head"><span class="kick">{kicker}</span><span style="font-weight:900;font-size:26px">😄 Le avventure di SmileFix</span></div>'
+    body = (f'<div class="head"><span class="kick">{kicker}</span><span style="font-weight:900;font-size:26px">😄 Il Garage dei Sorrisi</span></div>'
             f'<h1>{title}</h1><div class="grid">{"".join(panels)}</div>'
             f'<div class="tip">💡 {tip}</div>'
-            f'<div class="foot"><span>Auto · Moto · Furgone</span><span>smilefixbroker.com</span></div>')
+            f'<div class="foot"><span>Gag da garage 💥</span><span>smilefixbroker.com</span></div>')
     return f'<html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{body}</body></html>'
 
 Y, B, R, G, P = '#FFE7A3', '#CFEFFF', '#FFD3CB', '#D6F5C8', '#E5DBFF'
 STRIPS = [
- ("Km scalati?<br>Ti scopriamo in 2 minuti", "FUMETTO #1", [
+ ("Km scalati?<br>Ti scopriamo in 2 minuti", "EPISODIO 1", [
    panel([('auto', 'cool', 'up')], "Ho solo 40.000 km. Praticamente nuova! 😎", 0, Y),
    panel([('furgone', 'wow', 'down'), ('auto', 'smile', 'down')], "Strano… all'ultima revisione ne avevi 140.000!", 0, B),
    panel([('auto', 'worried', 'down')], "Ehm… ho fatto una dieta? 😅", 0, R),
    panel([('moto', 'laugh', 'point'), ('auto', 'worried', 'down')], "Targa sul Portale dell'Automobilista: la dieta è finita!", 0, G)],
   "Con la sola targa, sul Portale dell'Automobilista vedi i km registrati a ogni revisione. Gratis, dal divano."),
- ("Il motore caldo<br>non è gentilezza", "FUMETTO #2", [
+ ("Il motore caldo<br>non è gentilezza", "EPISODIO 2", [
    panel([('furgone', 'laugh', 'up')], "Che carino il venditore: mi ha scaldato il motore prima che arrivassi! ☕", 0, B),
    panel([('moto', 'wow', 'up'), ('furgone', 'smile', 'down')], "Carino? Ti sta nascondendo i rumori!", 0, R),
    panel([('furgone', 'angry', 'down')], "Quindi niente tè caldo… 😤", 0, Y),
    panel([('auto', 'wink', 'point'), ('furgone', 'smile', 'down')], "La prossima volta la vogliamo fredda come un ghiacciolo! 🧊", 0, G)],
   "Chiedi di trovare l'auto a motore freddo e tocca il cofano: i primi 10 secondi di avviamento dicono tantissimo."),
- ("Prova su strada?<br>Spegni la radio!", "FUMETTO #3", [
+ ("Prova su strada?<br>Spegni la radio!", "EPISODIO 3", [
    panel([('auto', 'laugh', 'up')], "🎶 La la laaa… questa la so tutta! 🎤", 0, Y, '<span class="fx" style="right:24px;top:110px;font-size:46px">♪ ♫</span>'),
    panel([('moto', 'angry', 'up'), ('auto', 'laugh', 'down')], "Spegni! Siamo in prova su strada!", 0, R),
    panel([('auto', 'worried', 'down')], "Ma era la mia canzone preferita… 🥲", 0, P),
    panel([('furgone', 'wink', 'point'), ('auto', 'smile', 'down')], "La canzone da ascoltare è quella della frizione!", 0, B)],
   "In 15 minuti di prova ascolta frizione, cambio, sterzo, freni e sospensioni. La musica dopo l'acquisto."),
- ("All'asta il prezzo base<br>è solo l'antipasto", "FUMETTO #4", [
+ ("All'asta il prezzo base<br>è solo l'antipasto", "EPISODIO 4", [
    panel([('moto', 'wow', 'up')], "Ho visto all'asta un furgone a 3.000 €! 🤩", 0, R),
    panel([('furgone', 'angry', 'up'), ('moto', 'smile', 'down')], "Ehi! Io valgo molto di più!", 0, B),
    panel([('auto', 'smile', 'point'), ('moto', 'worried', 'down')], "Aggiungi diritti, spese, passaggio, trasporto…", 0, Y),
    panel([('moto', 'laugh', 'up'), ('furgone', 'cool', 'down')], "Ok: prima i conti, poi alzo la mano! ✋", 0, G)],
   "Il prezzo da confrontare col mercato è quello chiavi in mano: aggiudicazione + diritti + spese + passaggio + trasporto."),
- ("Acconto per «bloccarla»?<br>No grazie!", "FUMETTO #5", [
+ ("Acconto per «bloccarla»?<br>No grazie!", "EPISODIO 5", [
    panel([('auto', 'wow', 'up')], "Mi hanno chiesto 500 € di acconto per «bloccarmi»… senza vedermi! 😱", 0, Y),
    panel([('furgone', 'laugh', 'down'), ('auto', 'wow', 'down')], "Bloccarti? Sei un'auto, mica un telefono!", 0, B),
    panel([('moto', 'smile', 'point'), ('auto', 'smile', 'down')], "Prima la vedi, poi paghi. Con bonifico tracciabile!", 0, R),
@@ -163,7 +163,7 @@ if __name__ == '__main__':
 CSS_C = CSS.replace('width:1000px;height:1500px', 'width:1080px;height:1350px')
 def carousel_slides(title, kicker, panels, tip, n):
     sl = []
-    cover = (f'<div class="head"><span class="kick">{kicker}</span><span style="font-weight:900;font-size:26px">😄 Le avventure di SmileFix</span></div>'
+    cover = (f'<div class="head"><span class="kick">{kicker}</span><span style="font-weight:900;font-size:26px">😄 Il Garage dei Sorrisi</span></div>'
              f'<h1 style="top:150px;font-size:96px">{title}</h1>'
              f'<div style="position:absolute;left:0;right:0;bottom:170px;display:flex;justify-content:space-around">{car("laugh","up",1.1)}{moto("wink","up",1.1)}{van("smile","up",1.1)}</div>'
              f'<div class="tip" style="bottom:70px;text-align:center">Scorri 👉 la battuta è alla fine</div>')
