@@ -18,7 +18,7 @@ FONTI
    ACI Auto-Trend ottobre 2026 (292.138 passaggi auto, -6,3%; 190 usate ogni 100 nuove nei 10 mesi, 212 a ottobre) via Missionline;
    AUTO1 Group Price Index ottobre 2026 (132,0, -0,9%).
 """
-AMZ = {1: "https://www.amazon.it/dp/B0HQYC883Z", 2: "https://www.amazon.it/dp/B0HQYCPW11", 3: "https://www.amazon.it/dp/B0HSFHS1JD", 4: "https://www.amazon.it/dp/B0HQHSP681"}
+AMZ = {1: "https://www.amazon.it/dp/B0HQYC883Z", 2: "https://www.amazon.it/dp/B0HQYCPW11", 3: "https://www.amazon.it/dp/B0HSFHS1JD", 4: "https://www.amazon.it/dp/B0HQHSP681", 5: "https://www.amazon.it/dp/B0HV2B5Y9L"}
 LINK = "smilefixbroker.com"
 DAYS = ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11"]
 RUB = {"C": "Consiglio pratico", "D": "Difetto comune", "L": "Guide da tasca", "A": "Dall'asta"}
@@ -62,7 +62,7 @@ IG = [
  ("C", "list", "Inverno", "Gomme invernali:<br><em>cosa dice la legge</em>", ["Obbligo dal 15/11 al 15/4 dove c'è il cartello", "In alternativa: catene a bordo", "Battistrada minimo: 1,6 mm", "Meglio sostituirle prima: tienine conto"], S_GO,
   "Stai comprando un'auto usata in pieno inverno? Guarda le gomme prima del prezzo ❄️\n\nDal 15 novembre al 15 aprile, sulle strade con ordinanza, servono gomme invernali (o 4 stagioni M+S) oppure catene a bordo. Per legge il battistrada non deve scendere sotto 1,6 mm, anche sulle invernali.\n\nSe l'auto ha gomme estive o consumate, è una spesa da mettere nella trattativa.\n\n📌 Salva il post per la prossima visita.", "#gommeinvernali #inverno #autousata"),
  # GIO 10/12: KDP | Asta 3
- ("L", "book", "Guide da tasca", "4 volumi,<br><em>un metodo</em>", (0, ["Vol. 1 · da casa", "Vol. 2 · sul posto", "Vol. 3 · alla firma", "Vol. 4 · comprare all'asta"]), S_BK,
+ ("L", "book", "Nuovo · Vol. 5", "Dopo l'acquisto:<br><em>eBook gratis</em>", (5, ["Gratis da giovedì 10 a sabato 12", "Documenti, controlli, tutele di legge", "La collana ora ha 5 volumi"]), S_BK,
   "📚 Le Guide da tasca SmileFix ora sono quattro.\n\nVol. 1 «Prima di andare a vederla», Vol. 2 «Il giro dell'auto», Vol. 3 «Decidere e firmare» e il nuovo Vol. 4 «Comprare all'asta»: costi veri, perizia, cauzione e ritiro.\n\nSi leggono in un caffè, in Kindle e cartaceo, inclusi in Kindle Unlimited. Un regalo utile per chi a gennaio cambia auto 🎁\n\n🔎 Link in bio.", "#libri #kindle #autousata #regalidinatale"),
  ("A", "lot", "Dall'asta", "Seat Ibiza 1.0<br><em>2023</em>", IBZ, S_AS,
   lot_caption("Seat Ibiza 1.0", "utilitaria del 2023", "12.800 €", "14.500 €", "1.700 €", "🚗"), "#asteauto #seat #ibiza"),
@@ -85,7 +85,7 @@ FB = [
   "Dall'asta di questa settimana: Mazda3 ibrida, berlina compatta del 2023.\n\nPotremmo portarla a casa a circa 20.300 € chiavi in mano, contro un valore di mercato di circa 23.500 €: un risparmio stimato di circa 3.200 €.\n\n" + OFFER + "\n\n" + NOTE_A + "\n🔎 smilefixbroker.com"),
  ("C", "list", "Consigli di stagione", "Gomme invernali: obbligo e battistrada minimo", ["15 novembre - 15 aprile dove c'è ordinanza", "Oppure catene a bordo", "Battistrada minimo 1,6 mm"], S_GO,
   "Dal 15 novembre al 15 aprile, sulle strade dove c'è l'ordinanza, bisogna avere gomme invernali (o 4 stagioni con marcatura M+S) oppure catene a bordo. Molti non sanno che per legge il limite del battistrada è lo stesso delle estive: 1,6 mm.\n\nSe state comprando un'auto usata in questi mesi, guardate le gomme: un treno da cambiare è un argomento concreto per la trattativa."),
- ("L", "book", "Libri", "Le Guide da tasca SmileFix ora sono quattro", (0, ["Da casa", "Sul posto", "Alla firma", "All'asta"]), S_BK,
+ ("L", "book", "Nuovo · Vol. 5", "Dopo l'acquisto: eBook gratis fino a sabato", (5, ["Gratis 10-12 dicembre", "I primi 30 giorni con l'auto", "Collana di 5 volumi"]), S_BK,
   "Con il Vol. 4 «Comprare all'asta» la collana delle Guide da tasca SmileFix copre tutto il percorso: da casa, sul posto, alla firma, e all'asta.\n\nTascabili, in Kindle e cartaceo, inclusi in Kindle Unlimited. Un pensiero utile per chi a gennaio cambia auto.\n\n📚 Vol. 1 " + AMZ[1] + "\n📚 Vol. 4 " + AMZ[4]),
  ("A", "lot", "Dall'asta", "Seat Ibiza 1.0 del 2023", IBZ, S_AS,
   "Dall'asta di questa settimana: Seat Ibiza 1.0, utilitaria del 2023.\n\nPotremmo portarla a casa a circa 12.800 € chiavi in mano, contro un valore di mercato di circa 14.500 €: un risparmio stimato di circa 1.700 €.\n\n" + OFFER + "\n\n" + NOTE_A + "\n🔎 smilefixbroker.com"),
@@ -108,8 +108,8 @@ V = [
   "Mazda3 ibrida 2023 dall'asta 🔨", "Mazda3 ibrida 2023: circa 20.300 € chiavi in mano stimati, valore di mercato circa 23.500 €. " + NOTE_A),
  ("v5", "C", [("hook", "Inverno", "Gomme: <em>cosa dice la legge</em>"), ("list", "Da sapere", ["Obbligo 15/11 - 15/4 con ordinanza", "Oppure catene a bordo", "Battistrada minimo 1,6 mm"]), ("big", "Limite legale", "1,6 mm", "anche sulle invernali")],
   "Gomme invernali: obbligo e battistrada minimo ❄️", "Obbligo dal 15 novembre al 15 aprile sulle strade con ordinanza; limite del battistrada 1,6 mm anche per le invernali."),
- ("v6", "L", [("cine", "all", "Guide da tasca SmileFix", "4 volumi"), ("book", 0, "Un metodo completo", ["Da casa", "Sul posto", "Alla firma", "All'asta"])],
-  "Guide da tasca SmileFix: ora sono 4 📚", "Vol. 1 " + AMZ[1] + " · Vol. 2 " + AMZ[2] + " · Vol. 3 " + AMZ[3] + " · Vol. 4 " + AMZ[4]),
+ ("v6", "L", [("hook", "Guide da tasca SmileFix · Vol. 5", "Dopo l'acquisto: <em>eBook gratis</em>"), ("book", 5, "Da giovedì 10 a sabato 12", ["I primi 30 giorni con l'auto usata", "Documenti e controlli", "Tutele di legge e lettera al venditore"])],
+  "Vol. 5 «Dopo l'acquisto»: eBook gratis fino a sabato 📚", "eBook gratis su Amazon da giovedì 10 a sabato 12 dicembre: " + AMZ[5]),
  ("v7", "A", [("cine", "glc", "Dall'asta", "Seat Ibiza 2023"), ("lot",) + IBZ],
   "Seat Ibiza 2023 dall'asta 🔨", "Seat Ibiza 1.0 2023: circa 12.800 € chiavi in mano stimati, valore di mercato circa 14.500 €. " + NOTE_A),
  ("v8", "D", [("hook", "Diesel 1.5 BlueHDi", "Il richiamo <em>sulla catena</em>"), ("defect", "1.5 BlueHDi", "Peugeot · Citroën · DS · Opel · Fiat Prof.", "Usura catena albero a camme", "Motori 10/2017 - 01/2023: verifica il richiamo")],
@@ -147,7 +147,7 @@ ST = [
  ("2026-12-07", "A", "Asta della settimana", "Mazda CX-5 diesel 2023", ["Circa 24.800 € chiavi in mano", "Mercato circa 29.000 €", "Scrivi ASTA in DM"], "Stima. Esito non garantito"),
  ("2026-12-08", "D", "Difetto comune", "Spia AdBlue accesa?", ["Diesel Euro 6 Peugeot e Citroën", "Serbatoio urea noto", "Chiedi della copertura estesa"], "Fonti: Stellantis, SicurAuto"),
  ("2026-12-09", "A", "Asta della settimana", "Mazda3 ibrida 2023", ["Circa 20.300 € chiavi in mano", "Mercato circa 23.500 €", "Scrivi ASTA in DM"], "Stima. Esito non garantito"),
- ("2026-12-10", "L", "Guide da tasca", "Ora sono 4 volumi", ["Da casa · sul posto", "Alla firma · all'asta", "Link in bio"], "Kindle e cartaceo"),
+ ("2026-12-10", "L", "Nuovo Vol. 5", "eBook gratis fino a sabato", ["Dopo l'acquisto", "I primi 30 giorni con l'auto", "Link in bio"], "Kindle · 10-12 dicembre"),
  ("2026-12-11", "A", "Asta della settimana", "Seat Ibiza 1.0 2023", ["Circa 12.800 € chiavi in mano", "Mercato circa 14.500 €", "Esiti oggi alle 18"], "Stima. Esito non garantito"),
  ("2026-12-12", "C", "Consiglio di stagione", "Gomme invernali", ["Obbligo 15/11 - 15/4 con ordinanza", "Oppure catene a bordo", "Battistrada minimo 1,6 mm"], "Fonti: MIT, Quattroruote"),
  None,  # domenica 13/12: esiti delle 3 aste (creata venerdì dopo la chiusura)

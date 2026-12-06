@@ -7,7 +7,7 @@ OUT = pathlib.Path(f'/home/claude/smilefix-media/{WK}'); OUT.mkdir(exist_ok=True
 FR = pathlib.Path(f'/home/claude/smilefix-media/{WK}v/frames'); FR.mkdir(parents=True, exist_ok=True)
 b64 = lambda p, m='png': f'data:image/{m};base64,' + base64.b64encode(open(p, 'rb').read()).decode()
 LOGO = b64('/tmp/site/img/logo-smilefix.png')
-COV = {i: b64(f'/home/claude/tiktokshop/v{i}.png') for i in (1, 2, 3, 4)}
+COV = {i: b64(f'/home/claude/tiktokshop/v{i}.png') for i in (1, 2, 3, 4, 5)}
 NAVY, NAVY2, AMB, CREAM, INK = '#10283C', '#0A1B2A', '#FFB000', '#F7F3EA', '#10283C'
 OK, KO = '#2BB673', '#E5484D'
 # colore della rubrica (sistema semaforo: rosso solo per difetti/attenzione, verde solo per "conviene")
