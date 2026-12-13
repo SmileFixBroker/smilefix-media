@@ -10,9 +10,9 @@ def lot_html(d, s=1.0):
     name, sub, price, mkt, close = d
     return f'''<div class="card" style="padding:{40*s}px {44*s}px">
 <div style="font-size:{30*s}px;font-weight:700;opacity:.8">{sub}</div>
-<div style="font-size:{30*s}px;font-weight:800;margin-top:{26*s}px">Te la portiamo a casa a circa</div>
+<div style="font-size:{30*s}px;font-weight:800;margin-top:{26*s}px">Te la portiamo a casa a</div>
 <div style="font-size:{min(150*s,170)}px;font-weight:900;letter-spacing:-5px;line-height:1;color:{R.OK};white-space:nowrap">{price}</div>
-<div style="font-size:{26*s}px;font-weight:700;opacity:.8;margin-top:6px">prezzo finale, tutto incluso</div>
+<div style="font-size:{26*s}px;font-weight:700;opacity:.8;margin-top:6px">prezzo finale stimato, tutto incluso</div>
 <div style="display:flex;gap:16px;align-items:center;margin-top:{20*s}px;font-size:{34*s}px;font-weight:800">Mercato italiano <span style="border:3px solid currentColor;border-radius:12px;padding:4px 16px">{mkt}</span></div>
 <div style="margin-top:{26*s}px;display:inline-block;background:{R.AMB};color:{R.NAVY};border-radius:12px;padding:8px 18px;font-size:{30*s}px;font-weight:900">💰 {close}</div></div>'''
 R.lot_html = lot_html

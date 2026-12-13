@@ -22,17 +22,17 @@ S_AS = "Stima chiavi in mano. Esito dell'asta non garantito."
 S_TK = "Fonte: campagna Stellantis airbag Takata (giugno 2025)"
 
 # (nome, sottotitolo, chiavi in mano, mercato, riga finale)
-NIRO = ("Kia Niro plug-in", "SUV ibrido · 2023", "18.600 €", "20.500 €", "Restano a te circa 1.900 €")
-BERL = ("Citroën Berlingo Van", "Furgone · 2021", "8.100 €", "9.500 €", "Restano a te circa 1.400 €")
-KONA = ("Hyundai Kona Hybrid", "SUV compatto · 2023", "15.800 €", "17.000 €", "Restano a te circa 1.200 €")
+NIRO = ("Kia Niro plug-in", "SUV ibrido · 2023", "18.600 €", "20.500 €", "Restano a te 1.900 €")
+BERL = ("Citroën Berlingo Van", "Furgone · 2021", "8.100 €", "9.500 €", "Restano a te 1.400 €")
+KONA = ("Hyundai Kona Hybrid", "SUV compatto · 2023", "15.800 €", "17.000 €", "Restano a te 1.200 €")
 
 def lot_ig(name, year, price, market, save, emoji="🚙"):
     return (f"🔨 Dall'asta europea di questa settimana: {name}, {year}.\n\n"
-            f"{emoji} Te la portiamo a casa a circa {price}, prezzo finale tutto incluso.\n📊 In Italia la stessa vale circa {market}.\n💰 Sono circa {save} che restano a te.\n\n"
+            f"{emoji} Te la portiamo a casa a {price}, prezzo finale stimato tutto incluso.\n📊 In Italia la stessa vale {market}.\n💰 Sono {save} che restano a te.\n\n"
             f"Seguiamo noi asta, trasporto e immatricolazione: tu ritiri le chiavi, con garanzia legale.\n\n{OFFER}\n✍️ Scrivici ASTA e la seguiamo per te.\n\n{NOTE_A}")
 def lot_fb(name, year, price, market, save):
-    return (f"Dall'asta europea di questa settimana: {name}, {year}.\n\nTe la portiamo a casa a circa {price}: è il prezzo finale, con dentro asta, trasporto, immatricolazione in Italia e il nostro lavoro. "
-            f"Sul mercato italiano lo stesso modello costa circa {market}, quindi circa {save} restano nelle tue tasche.\n\n"
+    return (f"Dall'asta europea di questa settimana: {name}, {year}.\n\nTe la portiamo a casa a {price}: è il prezzo finale stimato, con dentro asta, trasporto, immatricolazione in Italia e il nostro lavoro. "
+            f"Sul mercato italiano lo stesso modello costa {market}, quindi {save} restano nelle tue tasche.\n\n"
             f"Tu scegli, noi facciamo il resto. Garanzia legale su tutte le nostre auto.\n\n{OFFER} Scrivici ASTA in privato.\n\n{NOTE_A}")
 
 # ---------- TEMI DELLA SETTIMANA (3 al giorno). Ogni tema: video (reel IG + TikTok + YouTube) e card FB ----------
@@ -43,7 +43,7 @@ T = [
   lot_ig("Kia Niro plug-in hybrid", "SUV del 2023", "18.600 €", "20.500 €", "1.900 €") + "\n\n#asteauto #kia #niro #ibrida #plugin",
   lot_fb("Kia Niro plug-in hybrid", "SUV del 2023", "18.600 €", "20.500 €", "1.900 €"),
   [("cine", "glc", "Asta europea", "Kia Niro<br><em>plug-in 2023</em>"), ("lot",) + NIRO, ("clip", "keys", "Tu ritiri", "solo <em>le chiavi</em>")],
-  "Kia Niro plug-in 2023 dall'asta: 18.600 € tutto incluso 🔨", "Kia Niro plug-in hybrid 2023: circa 18.600 € chiavi in mano, mercato italiano circa 20.500 €. " + NOTE_A),
+  "Kia Niro plug-in 2023 dall'asta: 18.600 € tutto incluso 🔨", "Kia Niro plug-in hybrid 2023: 18.600 € chiavi in mano (prezzo finale stimato), mercato italiano 20.500 €. " + NOTE_A),
  ("v2", "C", "list", "Come lavoriamo", "Quattro dati e partiamo", ["Modello o tipo di veicolo", "Budget massimo, tutto incluso", "Chilometri e anno che accetti", "Entro quando ti serve"], S_SF,
   "Per trovarti il veicolo giusto ci bastano 4 dati ✍️\n\n1️⃣ Modello, o anche solo il tipo (SUV, utilitaria, furgone, scooter)\n2️⃣ Budget massimo, tutto incluso\n3️⃣ Chilometri e anno che accetti\n4️⃣ Entro quando ti serve\n\nCon questi cerchiamo in Italia e alle aste europee, controlliamo storia e difetti noti e ti diamo un prezzo finale tutto incluso. Decidi tu, senza impegno.\n\n✍️ Mandaci i 4 dati in DM con la parola CERCO.\n\n#brokerauto #autousata #consigliauto",
   "Molti ci scrivono \"cerco una macchina\". Per partire davvero ci servono quattro informazioni: il modello o il tipo di veicolo, il budget massimo tutto incluso, i chilometri e l'anno che accetti, e i tempi.\n\nDa lì lavoriamo noi: ricerca in Italia e alle aste europee, controllo di storia e difetti noti, prezzo finale tutto incluso. La richiesta è gratuita e senza impegno, e su tutte le nostre auto c'è la garanzia legale.\n\nScriveteci qui in privato o su smilefixbroker.com.",
@@ -71,12 +71,12 @@ T = [
   lot_ig("Citroën Berlingo Van", "furgone del 2021", "8.100 €", "9.500 €", "1.400 €", "🚐") + "\n\n#asteauto #furgone #berlingo #citroen #artigiani",
   lot_fb("Citroën Berlingo Van", "furgone del 2021", "8.100 €", "9.500 €", "1.400 €"),
   [("cine", "glc", "Asta europea", "Berlingo Van<br><em>2021</em>"), ("lot",) + BERL],
-  "Furgone Citroën Berlingo 2021 dall'asta: 8.100 € tutto incluso 🚐", "Citroën Berlingo Van 2021: circa 8.100 € chiavi in mano, mercato italiano circa 9.500 €. " + NOTE_A),
+  "Furgone Citroën Berlingo 2021 dall'asta: 8.100 € tutto incluso 🚐", "Citroën Berlingo Van 2021: 8.100 € chiavi in mano (prezzo finale stimato), mercato italiano 9.500 €. " + NOTE_A),
  ("v7", "A", "lot", "Dall'asta europea", "Hyundai Kona Hybrid del 2023", KONA, S_AS,
   lot_ig("Hyundai Kona Hybrid", "SUV compatto del 2023", "15.800 €", "17.000 €", "1.200 €") + "\n\n#asteauto #hyundai #kona #ibrida #suv",
   lot_fb("Hyundai Kona Hybrid", "SUV compatto del 2023", "15.800 €", "17.000 €", "1.200 €"),
   [("cine", "glc", "Asta europea", "Hyundai Kona<br><em>Hybrid 2023</em>"), ("lot",) + KONA, ("clip", "keys", "Prezzo finale", "<em>tutto incluso</em>")],
-  "Hyundai Kona Hybrid 2023 dall'asta: 15.800 € tutto incluso 🔨", "Hyundai Kona Hybrid 2023: circa 15.800 € chiavi in mano, mercato italiano circa 17.000 €. " + NOTE_A),
+  "Hyundai Kona Hybrid 2023 dall'asta: 15.800 € tutto incluso 🔨", "Hyundai Kona Hybrid 2023: 15.800 € chiavi in mano (prezzo finale stimato), mercato italiano 17.000 €. " + NOTE_A),
  ("v8", "C", "list", "Inverno", "La batteria si prova a freddo", ["Chiedi di trovare il motore freddo", "Avviamento pronto, senza esitazioni", "Luci e ventola accese: il minimo regge", "Guarda la data sulla batteria"], S_SF,
   "Con il freddo la batteria debole si scopre subito, se sai come guardare 🔋\n\n▪️ Chiedi di trovare l'auto a motore freddo\n▪️ L'avviamento deve essere pronto, senza esitazioni\n▪️ Con luci e ventola accese il minimo deve restare regolare\n▪️ Guarda la data stampata sulla batteria\n\nSe è da cambiare, è una voce concreta in trattativa.\n\n📌 Salva il post per la prossima visita.\n\n#batteria #inverno #autousata #consigliauto",
   "D'inverno una batteria stanca si fa sentire. Quando andate a vedere un'usata chiedete di trovarla a motore freddo: l'avviamento deve essere pronto, senza esitazioni. Accendete luci e ventola e guardate che il minimo resti regolare, poi cercate la data stampata sulla batteria.\n\nUna batteria da sostituire non è un dramma, ma è una spesa da mettere nella trattativa.",
@@ -128,10 +128,10 @@ IG = None; FB = None
 
 # ---------- STORIE 1080x1920 (Enea le programma in Business Suite; niente sondaggi) ----------
 ST = [
- ("2026-12-14", "A", "Asta europea", "Kia Niro plug-in 2023", ["Circa 18.600 € tutto incluso", "Mercato circa 20.500 €", "Scrivici ASTA"], "Stima. Esito non garantito"),
+ ("2026-12-14", "A", "Asta europea", "Kia Niro plug-in 2023", ["18.600 € tutto incluso", "Mercato 20.500 €", "Scrivici ASTA"], "Stima. Esito non garantito"),
  ("2026-12-15", "D", "Difetto comune", "C3 e DS3: airbag", ["Campagna stop drive Takata", "Verifica con il telaio", "Intervento gratuito in rete"], "Fonte: Stellantis"),
- ("2026-12-16", "A", "Asta europea", "Berlingo Van 2021", ["Circa 8.100 € tutto incluso", "Mercato circa 9.500 €", "Scrivici ASTA"], "Stima. Esito non garantito"),
+ ("2026-12-16", "A", "Asta europea", "Berlingo Van 2021", ["8.100 € tutto incluso", "Mercato 9.500 €", "Scrivici ASTA"], "Stima. Esito non garantito"),
  ("2026-12-17", "L", "Guide da tasca", "5 guide, un regalo utile", ["Da casa, sul posto, alla firma", "All'asta e dopo l'acquisto", "Link in bio"], "Kindle e cartaceo"),
- ("2026-12-18", "A", "Asta europea", "Kona Hybrid 2023", ["Circa 15.800 € tutto incluso", "Mercato circa 17.000 €", "Esiti oggi"], "Stima. Esito non garantito"),
+ ("2026-12-18", "A", "Asta europea", "Kona Hybrid 2023", ["15.800 € tutto incluso", "Mercato 17.000 €", "Esiti oggi"], "Stima. Esito non garantito"),
  ("2026-12-19", "C", "Consiglio di stagione", "Batteria a freddo", ["Motore freddo", "Avviamento pronto", "Data sulla batteria"], "SmileFix · metodo pre-acquisto"),
 ]
