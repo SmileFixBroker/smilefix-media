@@ -125,3 +125,13 @@ YT_TIMES = ["10:30", "12:30", "18:30"]
 # IG/FB: 3 finestre Make al giorno (IG picco 12-13 e 16-17; FB picco 10 e 12)
 MK_TIMES = ["10:00", "12:00", "17:00"]
 IG = None; FB = None
+
+# ---------- STORIE 1080x1920 (Enea le programma in Business Suite; niente sondaggi) ----------
+ST = [
+ ("2026-12-14", "A", "Asta europea", "Kia Niro plug-in 2023", ["Circa 18.600 € tutto incluso", "Mercato circa 20.500 €", "Scrivici ASTA"], "Stima. Esito non garantito"),
+ ("2026-12-15", "D", "Difetto comune", "C3 e DS3: airbag", ["Campagna stop drive Takata", "Verifica con il telaio", "Intervento gratuito in rete"], "Fonte: Stellantis"),
+ ("2026-12-16", "A", "Asta europea", "Berlingo Van 2021", ["Circa 8.100 € tutto incluso", "Mercato circa 9.500 €", "Scrivici ASTA"], "Stima. Esito non garantito"),
+ ("2026-12-17", "L", "Guide da tasca", "5 guide, un regalo utile", ["Da casa, sul posto, alla firma", "All'asta e dopo l'acquisto", "Link in bio"], "Kindle e cartaceo"),
+ ("2026-12-18", "A", "Asta europea", "Kona Hybrid 2023", ["Circa 15.800 € tutto incluso", "Mercato circa 17.000 €", "Esiti oggi"], "Stima. Esito non garantito"),
+ ("2026-12-19", "C", "Consiglio di stagione", "Batteria a freddo", ["Motore freddo", "Avviamento pronto", "Data sulla batteria"], "SmileFix · metodo pre-acquisto"),
+]
