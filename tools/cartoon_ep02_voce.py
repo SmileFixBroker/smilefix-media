@@ -1,4 +1,4 @@
-# Garage dei Sorrisi ep.2 CON VOCI (voce clonata di Enea, intonata per personaggio come ep.1). Uso: python3 cartoon_ep02_voce.py [secondi anteprima...]
+# Garage dei Sorrisi ep.2 CON VOCI da cartone come ep.1 (Cartesia: Alessandra=auto, Giancarlo=moto, Giuseppe=furgone+consiglio; end.wav di ep.1).
 import pathlib, importlib.util
 T = pathlib.Path(__file__).parent
 s_ = importlib.util.spec_from_file_location('c3', T / 'cartoon3d.py'); C3 = importlib.util.module_from_spec(s_); s_.loader.exec_module(C3)
