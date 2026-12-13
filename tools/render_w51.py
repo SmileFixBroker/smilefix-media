@@ -23,7 +23,7 @@ def scene_frames(sc, r, idx, tot):
         return [(R.page(1080, 1920, 'dark', H + f'<h1 style="position:absolute;left:70px;right:70px;top:400px;font-size:104px">{sc[1]}</h1><div style="position:absolute;left:70px;right:70px;top:700px">{lot_html(sc[1:], 1.35)}</div><div style="position:absolute;left:70px;right:70px;bottom:300px;font-size:30px;font-weight:600;opacity:.75">{C.NOTE_A}</div>'), 4.0)]
     return _sf(sc, r, idx, tot)
 R.scene_frames = scene_frames
-R.PH_FB = ['gavel_1.2', 'phone', 'stethoscope', None, 'gear', 'cafebook', 'gavel_5', 'keys_3.5', 'battery', None, 'docs', 'book_pocket_2', None, 'odometer', 'handshake']
+R.PH_FB = ['gavel_1.2', 'phone', 'stethoscope', None, 'gear', 'cafebook', 'gavel_5', 'keys_3.5', 'battery', None, 'docs', 'book_pocket_2', None, 'odometer', 'handshake', 'frost']
 R.PH_FB = [p or 'docs' for p in R.PH_FB]
 
 if __name__ == '__main__':

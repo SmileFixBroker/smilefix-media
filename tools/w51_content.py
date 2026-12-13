@@ -110,6 +110,11 @@ T = [
   "Su tutte le auto che vendiamo, comprese quelle acquistate alle aste, c'è la garanzia legale di conformità prevista dal Codice del Consumo. Il prezzo che vi diamo è finale, tutto incluso, e non c'è nessun obbligo di finanziamento o assicurazione.\n\n" + OFFER,
   [("hook", "Le nostre auto", "Garanzia legale <em>su tutte</em>"), ("list", "Sempre", ["Anche dall'asta", "Prezzo tutto incluso", "Nessun finanziamento obbligatorio"]), ("big", "Garanzia legale", "✓", "di conformità, Codice del Consumo")],
   "Auto dall'asta e garanzia: come funziona con noi ✅", OFFER),
+ ("v14", "C", "list", "Inverno", "Gomme: guarda il DOT", ["Il DOT dice settimana e anno", "Oltre 5-6 anni la mescola indurisce", "Battistrada: almeno 4 mm d'inverno", "Usura storta = assetto da controllare"], S_SF,
+  "Le gomme di un'auto usata raccontano più di quanto pensi 🛞\n\n▪️ Il codice DOT sul fianco dice settimana e anno di produzione (es. 3221 = settimana 32 del 2021)\n▪️ Oltre i 5-6 anni la mescola indurisce, anche se il battistrada sembra buono\n▪️ D'inverno meglio almeno 4 mm di battistrada\n▪️ Usura diversa tra interno ed esterno = assetto da controllare\n\nQuattro gomme nuove sono una voce importante: mettila nella trattativa.\n\n📌 Salva il post per la prossima visita.\n\n#pneumatici #gommeinvernali #autousata #consigliauto",
+  "Quando andate a vedere un'auto usata, abbassatevi a guardare le gomme. Sul fianco c'è il codice DOT: le ultime quattro cifre indicano settimana e anno di produzione (3221 = settimana 32 del 2021). Oltre i 5-6 anni la mescola si indurisce, anche se il battistrada sembra ancora buono.\n\nD'inverno è meglio avere almeno 4 mm di battistrada, e se l'usura è diversa tra interno ed esterno vale la pena far controllare l'assetto. Quattro gomme nuove sono una cifra che va messa nella trattativa.",
+  [("hook", "Inverno", "Gomme: guarda <em>il DOT</em>"), ("list", "Controlla", ["Anno sul fianco (DOT)", "Oltre 5-6 anni: dure", "Almeno 4 mm d'inverno", "Usura storta: assetto"])],
+  "Gomme dell'auto usata: come leggere il DOT 🛞", "Codice DOT, età della mescola, battistrada e usura irregolare: il controllo gomme prima di comprare un'auto usata."),
 ]
 V = [t for t in T if t]
 def scenes(t): return t[9]
@@ -132,6 +137,6 @@ ST = [
  ("2026-12-15", "D", "Difetto comune", "C3 e DS3: airbag", ["Campagna stop drive Takata", "Verifica con il telaio", "Intervento gratuito in rete"], "Fonte: Stellantis"),
  ("2026-12-16", "A", "Asta europea", "Berlingo Van 2021", ["8.100 € tutto incluso", "Mercato 9.500 €", "Scrivici ASTA"], "Stima. Esito non garantito"),
  ("2026-12-17", "L", "Guide da tasca", "5 guide, un regalo utile", ["Da casa, sul posto, alla firma", "All'asta e dopo l'acquisto", "Link in bio"], "Kindle e cartaceo"),
- ("2026-12-18", "A", "Asta europea", "Kona Hybrid 2023", ["15.800 € tutto incluso", "Mercato 17.000 €", "Esiti oggi"], "Stima. Esito non garantito"),
+ ("2026-12-18", "A", "Asta europea", "Kona Hybrid 2023", ["15.800 € tutto incluso", "Mercato 17.000 €", "Esiti domenica"], "Stima. Esito non garantito"),
  ("2026-12-19", "C", "Consiglio di stagione", "Batteria a freddo", ["Motore freddo", "Avviamento pronto", "Data sulla batteria"], "SmileFix · metodo pre-acquisto"),
 ]
