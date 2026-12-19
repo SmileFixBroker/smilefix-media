@@ -10,18 +10,18 @@ NAVY, AMB, OK, LOGO = R.NAVY, R.AMB, R.OK, R.LOGO
 # foto per tema (indice di C.T)
 R.RN['D'] = 'DA SAPERE'
 PHN = {'v1': 'mini_front', 'v2': 'handshake', 'v3': 'steering', 'v4': 'docs', 'v5': 'frost', 'v6': 'phone', 'v7': 'steering',
-       'v8': 'battery', 'v9': 'book_pocket_2', 'v10': 'keys_tag', 'v11': 'keys_3.5', 'v12': 'cafebook', 'v13': 'odometer', 'v14': 'enginebay'}
+       'v8': 'battery', 'v9': 'book_pocket_2', 'v10': 'keys_tag', 'v11': 'keys_3.5', 'v12': 'cafebook', 'v13': 'odometer', 'v14': 'enginebay', 'v15': 'handshake'}
 PROOF = {'v1': ('2.900 €', 'restano a te'), 'v2': ('4', 'garanzie fisse'), 'v3': ('10 min', 'per partire sereno'), 'v4': ('694 €', 'multa massima + stop'),
          'v5': ('0 €', 'per non crepare il vetro'), 'v6': ('2 min', 'con il numero di telaio'), 'v7': ('15/4', 'fine obbligo'), 'v8': ('95%', 'SoH medio misurato'),
          'v9': ('Vol. 2', 'Kindle e cartaceo'), 'v10': ('3', 'domande prima di firmare'), 'v11': ('20 min', 'di giro a settimana'), 'v12': ('27/12', 'nuovo episodio'),
-         'v13': ('208', 'usate ogni 100 nuove'), 'v14': ('4', 'zone da lavare')}
+         'v13': ('208', 'usate ogni 100 nuove'), 'v14': ('4', 'zone da lavare'), 'v15': ('3', 'cose da scriverci')}
 HOOK = {'v1': 'Questa MINI ti costa <em>2.900 € in meno</em>', 'v2': 'Su ogni auto che ti troviamo, <em>c\'è sempre questo</em>',
         'v3': 'Parti per le feste? <em>Prima questi 5 controlli</em>', 'v4': 'Richiamo ignorato? <em>Ora ti fermano l\'auto</em>',
         'v5': 'Parabrezza ghiacciato? <em>Non fare così</em>', 'v6': 'La tua auto ha un richiamo? <em>Scoprilo in 2 minuti</em>',
         'v7': 'Catene in auto: <em>quando servono davvero</em>', 'v8': 'Elettrica usata? <em>Il numero che conta non sono i km</em>',
         'v9': 'Vai a vedere un\'usata? <em>Portati questa guida</em>', 'v10': 'Prima di firmare, <em>fai queste 3 domande</em>',
         'v11': 'Auto ferma per le feste? <em>Ritrovala in forma</em>', 'v12': 'Un podcast per <em>non sbagliare auto</em>',
-        'v13': 'In Italia vince l\'usato: <em>208 a 100</em>', 'v14': 'Dopo le feste <em>il sale lavora in silenzio</em>'}
+        'v13': 'In Italia vince l\'usato: <em>208 a 100</em>', 'v14': 'Dopo le feste <em>il sale lavora in silenzio</em>', 'v15': 'Che auto vuoi <em>per il 2027?</em>'}
 BG = lambda n, op=.0: f'<div style="position:absolute;inset:0;background:url({R.photo(n)}) center/cover"></div>'
 GR = '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,16,28,.55) 0%,rgba(6,16,28,.05) 28%,rgba(6,16,28,.35) 48%,rgba(6,16,28,.94) 72%,rgba(6,16,28,.98) 100%)"></div>'
 TAGL = '<div style="position:absolute;right:30px;bottom:{b}px;font-size:18px;color:rgba(255,255,255,.55)">Immagine illustrativa</div>'

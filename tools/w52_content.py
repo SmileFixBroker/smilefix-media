@@ -202,3 +202,10 @@ TG_TXT = {
  "2026-12-24": "<b>📚 Guide da tasca · Vol. 2: Il giro dell'auto</b>\n\nCarrozzeria, gomme, interni, motore a freddo e prova su strada: la sequenza da seguire quando vai a vedere un'usata.\n\nKindle e cartaceo: " + AMZ[2],
  "2026-12-27": "<b>Aste seguite questa settimana</b>\n\n▪️ MINI One Cabrio 2019, prezzo finale tutto incluso\n\n" + OFFER_S + "\n🔎 smilefixbroker.com",
 }
+
+# Video della domenica 27/12 "Dimmi cosa cerchi" (TikTok 10:00 + YouTube Shorts)
+TT.append(('v15', 'C', [('hook', 'Dimmi cosa cerchi', 'Che auto vuoi <em>per il 2027?</em>'),
+                         ('list', 'Scrivici 3 cose', ['Modello o tipo', 'Budget massimo', 'Quando ti serve']),
+                         ('big', 'Al resto pensiamo noi', '✓', 'prezzo finale tutto incluso')],
+           'Dimmi cosa cerchi: auto, moto o furgone per il 2027 ✍️',
+           "Auto, moto o furgone per il 2027? Scrivici modello o tipo, budget massimo e quando ti serve: cerchiamo in Italia e alle aste, con garanzia legale e prezzo finale tutto incluso. Richiesta gratuita, senza impegno."))
