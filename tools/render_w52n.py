@@ -13,7 +13,7 @@ PHN = {'v1': 'mini_front', 'v2': 'handshake', 'v3': 'steering', 'v4': 'docs', 'v
        'v8': 'battery', 'v9': 'book_pocket_2', 'v10': 'keys_tag', 'v11': 'keys_3.5', 'v12': 'cafebook', 'v13': 'odometer', 'v14': 'enginebay', 'v15': 'handshake'}
 PROOF = {'v1': ('2.900 €', 'restano a te'), 'v2': ('4', 'garanzie fisse'), 'v3': ('10 min', 'per partire sereno'), 'v4': ('694 €', 'multa massima + stop'),
          'v5': ('0 €', 'per non crepare il vetro'), 'v6': ('2 min', 'con il numero di telaio'), 'v7': ('15/4', 'fine obbligo'), 'v8': ('95%', 'SoH medio misurato'),
-         'v9': ('Vol. 2', 'Kindle e cartaceo'), 'v10': ('3', 'domande prima di firmare'), 'v11': ('20 min', 'di giro a settimana'), 'v12': ('27/12', 'nuovo episodio'),
+         'v9': ('Vol. 2', 'Kindle e cartaceo'), 'v10': ('3', 'domande prima di firmare'), 'v11': ('20 min', 'di giro a settimana'), 'v12': ('Online', 'il nuovo episodio'),
          'v13': ('208', 'usate ogni 100 nuove'), 'v14': ('4', 'zone da lavare'), 'v15': ('3', 'cose da scriverci')}
 HOOK = {'v1': 'Questa MINI ti costa <em>2.900 € in meno</em>', 'v2': 'Su ogni auto che ti troviamo, <em>c\'è sempre questo</em>',
         'v3': 'Parti per le feste? <em>Prima questi 5 controlli</em>', 'v4': 'Richiamo ignorato? <em>Ora ti fermano l\'auto</em>',
